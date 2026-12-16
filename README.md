@@ -1,20 +1,9 @@
 # gexplo-model-landing
 
-Landing page for **model.gexplo** — subsurface modeling services.
+Página de modelado 3D de GEXPLO: https://model.gexplo.com (inglés), /es/ y /pt/.
 
-Static HTML + Tailwind (CDN) + vanilla JS. Deployed on Vercel at https://model.gexplo.com.
+HTML estático, sin compilación. El 3D usa three.js (incluido). La misma versión está en gexplo.com/model/.
 
-## Stack
-- Static HTML (no build step)
-- Tailwind via CDN
-- Google Fonts: Inter + JetBrains Mono
-- Supabase JS client (CDN) for lead capture
+El formulario envía a `/enviar.php`, que `vercel.json` deriva a gexplo.com/model/enviar.php; las consultas llegan a info@gexplo.com.
 
-## Local preview
-```
-python3 -m http.server 8000
-# open http://localhost:8000
-```
-
-## Deploy
-Auto-deploys on push to `main` via Vercel.
+Se publica solo en Vercel con cada cambio en `main`.

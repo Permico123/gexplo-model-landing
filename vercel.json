@@ -1,6 +1,9 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false,
+  "trailingSlash": true,
+  "rewrites": [
+    { "source": "/enviar.php", "destination": "https://gexplo.com/model/enviar.php" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

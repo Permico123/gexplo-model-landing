@@ -1,0 +1,13 @@
+/* formulario: se envia desde la pagina; si falla, ofrece correo y WhatsApp */
+{const f=document.querySelector('#brief');if(f){const $=s=>f.querySelector(s),st=$('#sent'),b=$('button[type=submit]'),T=f.dataset,t0=Date.now(),lb=b.textContent;
+const body=()=>[...f.querySelectorAll('label')].filter(l=>!l.closest('.hp')).map(l=>l.firstChild.textContent.trim()+': '+l.querySelector('input,textarea,select').value).join('\n');
+const pk=m=>{const p=m.split('|');return p[Math.max(0,['en','es','pt'].indexOf(document.documentElement.lang))]||p[0]},say=(m,ok)=>{st.hidden=false;st.className=ok?'ok':'bad';st.innerHTML=m};
+f.addEventListener('submit',async e=>{e.preventDefault();if(!T.url){say(pk(T.demo),true);return}b.disabled=true;b.textContent=T.wait;const d=new FormData(f);d.append('pagina',location.pathname);d.append('idioma',document.documentElement.lang);d.append('seg',Math.round((Date.now()-t0)/1000));
+ let ok=false;try{const r=await fetch(T.url,{method:'POST',body:d,headers:{Accept:'application/json'}});ok=r.ok&&(await r.json()).ok===true}catch(_){}
+ b.disabled=false;b.textContent=lb;if(ok){say(T.ok,true);f.reset();if(window.gtag)gtag('event','generate_lead',{form_id:T.id})}else{const m=encodeURIComponent(body());say(T.bad.replace('{mail}','mailto:info@gexplo.com?subject='+encodeURIComponent('Consulta web GEXPLO')+'&body='+m).replace('{wa}','https://wa.me/5493434506385?text='+m),false)}})}}
+/* mide los clics en WhatsApp y correo con la etiqueta que ya tiene el sitio */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.gtag)return;const w=a.href.includes('wa.me/'),m=a.href.startsWith('mailto:');if(w||m)gtag('event',w?'contacto_whatsapp':'contacto_correo',{pagina:location.pathname})});
+{const $=s=>document.querySelector(s),q=s=>[...document.querySelectorAll(s)];
+const r=$('.ba input');if(r)r.oninput=()=>r.parentNode.style.setProperty('--p',r.value+'%');
+if(document.body.classList.contains('no3d')&&$('button[data-lang]')){const m=q('[data-es]');m.forEach(e=>e.dataset.en=e.innerHTML);const L=l=>{document.documentElement.lang=l;m.forEach(e=>e.innerHTML=e.dataset[l]);q('button[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l))};q('button[data-lang]').forEach(b=>b.onclick=()=>L(b.dataset.lang));const n=(navigator.language||'en').slice(0,2);L(['es','pt'].includes(n)?n:'en')}
+if(document.body.classList.contains('no3d'))q('[data-sec]').forEach(b=>b.onclick=()=>{document.body.classList.toggle('oil',b.dataset.sec==='1');q('[data-sec]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sec===b.dataset.sec))});}
